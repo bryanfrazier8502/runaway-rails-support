@@ -1,0 +1,63 @@
+:root {
+  --ink: #102b40;
+  --ocean: #24495d;
+  --paper: #fff6d9;
+  --gold: #ffbf3e;
+  --mint: #50e6b9;
+  --muted: #b4d1d7;
+  color-scheme: dark;
+  color: var(--paper);
+  background: var(--ink);
+  font: 100%/1.6 system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow-wrap: anywhere; }
+header {
+  display: grid;
+  place-items: center;
+  padding: clamp(15px, 3vw, 32px) 0;
+  background: #287ca2 url("bay.svg") center 57% / cover no-repeat;
+  border-bottom: 4px solid var(--gold);
+}
+header img { display: block; width: clamp(12rem, 55vw, 20rem); max-width: 84vw; height: auto; }
+nav, main, footer { width: min(42rem, 88%); margin-inline: auto; }
+nav, footer { display: flex; gap: 1.6rem; align-items: center; flex-wrap: wrap; }
+nav { border-bottom: 1px solid var(--ocean); }
+nav a, footer a { display: inline-block; padding-block: .92rem; font-weight: 700; }
+nav a { color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+nav [aria-current] { color: var(--gold); border-color: currentColor; }
+a { color: var(--mint); text-underline-offset: .22em; }
+a:hover { color: white; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+main { padding-block: clamp(1.4rem, 4vw, 2.6rem) 2rem; font-size: clamp(1rem, 1.45vw, 1.08rem); }
+h1, h2 { margin: 0; text-wrap: balance; line-height: 1.14; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.3rem); letter-spacing: -.04em; }
+h2 { color: var(--gold); font-size: clamp(1.33rem, 4vw, 1.62rem); letter-spacing: -.022em; }
+section { margin-top: 2.15rem; scroll-margin-top: 1.5rem; }
+p { margin: .7em 0; }
+strong { font-weight: 700; }
+.mail {
+  display: inline-block;
+  max-width: 100%;
+  padding: .8em 1.15em;
+  border-radius: 14px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: clamp(.85rem, 3.8vw, 1rem);
+  font-weight: 750;
+  box-shadow: 0 4px 0 #987424;
+  text-decoration: none;
+  margin: .35rem 0;
+}
+.mail:hover { color: var(--ink); background: var(--paper); }
+.note { color: var(--muted); font-size: .94em; }
+details { border-bottom: 1px solid #436478; }
+details:first-of-type { margin-top: .5rem; }
+summary { font-weight: 650; cursor: pointer; padding: .95rem 0; }
+summary::marker { color: var(--mint); }
+details p { margin: 0 0 1rem; }
+footer { border-top: 1px solid var(--ocean); padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+@media (max-width: 345px) {
+  nav, footer { gap: 1rem; }
+  .mail { padding-inline: .8em; }
+}
